@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32-C3</title>
+</head>
+<body>
+  <h1>CatManger</h1>
+  <p>Текущее время: <strong id="time">загрузка...</strong></p>
+
+  <script>
+    async function updateTime() {
+      try {
+        const response = await fetch("/time", { cache: "no-store" });
+        document.getElementById("time").textContent =
+          response.ok ? await response.text() : "ошибка загрузки";
+      } catch (error) {
+        document.getElementById("time").textContent = "ошибка сети";
+      }
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+  
+</body>
+</html>
