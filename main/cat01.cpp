@@ -34,15 +34,15 @@ static httpd_handle_t web_server = NULL;
 
 static void do_open(){
     //gpio_set_level(LED_PIN, 0);
-    gpio_set_level(GPIO_NUM_0, 1);
-    gpio_set_level(GPIO_NUM_1, 0); 
-    vTaskDelay(pdMS_TO_TICKS(5500)); 
-    // gpio_set_level(GPIO_NUM_0, 0);
-    // gpio_set_level(GPIO_NUM_1, 0);   
-    // vTaskDelay(pdMS_TO_TICKS(200));          
-    gpio_set_level(GPIO_NUM_0, 0);
-    gpio_set_level(GPIO_NUM_1, 1);   
-    vTaskDelay(pdMS_TO_TICKS(5500));      
+
+    for(size_t i=1; i<4; ++i){
+        gpio_set_level(GPIO_NUM_0, 1);
+        gpio_set_level(GPIO_NUM_1, 0); 
+        vTaskDelay(pdMS_TO_TICKS(5500)); 
+        gpio_set_level(GPIO_NUM_0, 0);
+        gpio_set_level(GPIO_NUM_1, 1);   
+        vTaskDelay(pdMS_TO_TICKS(5500));      
+    }
     gpio_set_level(GPIO_NUM_0, 0);
     gpio_set_level(GPIO_NUM_1, 0);       
     //gpio_set_level(LED_PIN, 1);
