@@ -38,10 +38,10 @@ static void do_open(size_t times){
     for(size_t i=0; i<times; ++i){
         gpio_set_level(GPIO_NUM_0, 1);
         gpio_set_level(GPIO_NUM_1, 0); 
-        vTaskDelay(pdMS_TO_TICKS(5500)); 
+        vTaskDelay(pdMS_TO_TICKS(5000)); 
         gpio_set_level(GPIO_NUM_0, 0);
         gpio_set_level(GPIO_NUM_1, 1);   
-        vTaskDelay(pdMS_TO_TICKS(5500));      
+        vTaskDelay(pdMS_TO_TICKS(5000));      
     }
     gpio_set_level(GPIO_NUM_0, 0);
     gpio_set_level(GPIO_NUM_1, 0);       
@@ -73,7 +73,7 @@ static esp_err_t do_open_get_handler(httpd_req_t *req)
 
     httpd_resp_set_type(req, "text/plain; charset=utf-8");
     httpd_resp_set_hdr(req, "Cache-Control", "no-store");
-    do_open(3);    
+    do_open(1);    
     return httpd_resp_sendstr(req, time_buffer);
 
 }
@@ -297,7 +297,7 @@ static void sensor_task(void *)
             vTaskDelay(pdMS_TO_TICKS(50));
             ESP_LOGI(TAG, "GPIO4 sensor level: %d", gpio_get_level(GPIO_NUM_4));
             if (gpio_get_level(GPIO_NUM_4) == 1){
-                do_open(3);
+                do_open(1);
             }        
         }
     }
@@ -348,7 +348,7 @@ static void minute_timer_callback(void *)
                 && 0 == timeinfo.tm_min 
                 && (timeinfo.tm_year + 1900) > 2025
             )
-            do_open(3);
+            do_open(1);
         }
     }
 
@@ -404,7 +404,7 @@ extern "C" void app_main()
     ESP_ERROR_CHECK(esp_timer_create(&timer_args, &minute_timer));
     ESP_ERROR_CHECK(esp_timer_start_periodic(minute_timer, 60ULL * 1000000ULL));
 
-    do_open(3);
+    //do_open(1);
     
     // Переводим текущую задачу в спящий режим без остановки таймеров и Wi-Fi.
     vTaskDelay(portMAX_DELAY);
